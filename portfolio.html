@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dina Ibrahim – Web Developer</title>
+<meta name="claude:search" content="Personal portfolio website of Dina Ibrahim, a web developer. It has an animated hero with a code card that types itself, a moving strip of technologies, and seven projects built with JavaScript, Vue, PHP and HTML, each linking to its live demo or code on GitHub, plus contact links.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F5FB; --surface:#E4EBF8; --ink:#13203F; --muted:#4A5878; --accent:#3556D8; --line:#C9D4EC; --on-accent:#fff;
+  --card:#13203F; --card-ink:#E8EDFB; --card-key:#8FA8FF; --card-str:#7EE0B0; --blob1:#8FA8FF; --blob2:#FFC2D9;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1730; --surface:#18234A; --ink:#E8EDFB; --muted:#9FADD0; --accent:#8FA8FF; --line:#2A3866; --on-accent:#0F1730;
+    --card:#0A1024; --blob1:#3556D8; --blob2:#8B3F7A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1730; --surface:#18234A; --ink:#E8EDFB; --muted:#9FADD0; --accent:#8FA8FF; --line:#2A3866; --on-accent:#0F1730;
+  --card:#0A1024; --blob1:#3556D8; --blob2:#8B3F7A;
+  color-scheme:dark;
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.0625rem;line-height:1.6;overflow-x:hidden}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.5rem}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:clamp(3rem,9vw,6rem) 0 clamp(2.5rem,6vw,4rem)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;z-index:0;animation:drift 14s ease-in-out infinite alternate}
+.blob.b1{width:26rem;height:26rem;background:var(--blob1);top:-8rem;right:-6rem}
+.blob.b2{width:20rem;height:20rem;background:var(--blob2);bottom:-6rem;left:-5rem;animation-duration:18s}
+@keyframes drift{to{transform:translate(2.5rem,2rem) scale(1.1)}}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:3rem;align-items:center}
+.hi{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:500;font-size:1.4rem;margin:0 0 .5rem}
+.wave{display:inline-block;transform-origin:70% 70%;animation:wave 2.4s ease-in-out 3}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}}
+.hero h1{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:clamp(3rem,9vw,6.2rem);line-height:.95;letter-spacing:-.035em;margin:0 0 1.25rem}
+.hero .role{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:500;font-size:clamp(1.25rem,3vw,1.75rem);margin:0 0 .75rem}
+.hero .intro{max-width:30rem;color:var(--muted);margin:0 0 2rem}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;padding:.7rem 1.25rem;border-radius:999px;font-weight:500;text-decoration:none;border:2px solid var(--accent);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.ghost{color:var(--ink)}
+
+/* code card: the one memorable thing */
+.stage{position:relative;padding:1.5rem 0}
+.codecard{background:var(--card);color:var(--card-ink);border-radius:14px;box-shadow:0 20px 50px rgba(19,32,63,.28);overflow:hidden}
+.codecard .bar{display:flex;gap:.45rem;padding:.75rem 1rem;background:rgba(255,255,255,.07)}
+.codecard .bar i{width:.7rem;height:.7rem;border-radius:50%;background:#ff6b6b}
+.codecard .bar i:nth-child(2){background:#ffd166}
+.codecard .bar i:nth-child(3){background:#6bdc8c}
+.codecard pre{margin:0;padding:1.25rem 1.25rem 1.5rem;min-height:11.5rem;font:.95rem/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.caret{display:inline-block;width:.55em;height:1.1em;background:var(--card-key);vertical-align:text-bottom;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.float{position:absolute;font-size:2rem;animation:bob 4s ease-in-out infinite alternate;user-select:none}
+.float.f1{top:-.5rem;right:8%}
+.float.f2{bottom:-.25rem;left:2%;animation-delay:-1.3s}
+.float.f3{top:42%;right:-.5rem;animation-delay:-2.2s}
+.float.f4{top:8%;left:-.5rem;animation-delay:-.7s}
+@keyframes bob{to{transform:translateY(-14px) rotate(8deg)}}
+
+/* moving strip */
+.strip{border-block:1px solid var(--line);background:var(--surface);overflow:hidden}
+.track{display:flex;gap:1rem;width:max-content;padding:1rem 0;animation:scroll 26s linear infinite}
+.strip:hover .track{animation-play-state:paused}
+.track span{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:1.15rem;padding:.35rem 1.1rem;border:2px solid var(--ink);border-radius:999px;white-space:nowrap}
+@keyframes scroll{to{transform:translateX(calc(-50% - .5rem))}}
+
+h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:clamp(1.6rem,4vw,2.25rem);letter-spacing:-.02em;margin:0 0 1.5rem}
+.projects{padding:4rem 0 4rem}
+.list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:.5rem 2rem;align-items:baseline;padding:1.5rem .75rem;border-bottom:1px solid var(--line);transition:background .25s}
+.item:hover{background:var(--surface)}
+.item h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:1.5rem;margin:0;letter-spacing:-.01em;overflow-wrap:anywhere}
+.ico{display:inline-block;margin-right:.4rem;transition:transform .3s}
+.item:hover .ico{transform:rotate(-14deg) scale(1.25)}
+.item p{margin:0;color:var(--muted)}
+.tag{display:inline-block;background:var(--surface);border-radius:6px;padding:.1rem .6rem;font-size:.9rem;color:var(--ink);margin-top:.5rem}
+.item:hover .tag{background:var(--bg)}
+.item .code{font-weight:500;color:var(--accent);white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
+
+.js .item{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s,background .25s}
+.js .item.in{opacity:1;transform:none}
+
+.contact{background:var(--surface);padding:3.5rem 0}
+.contact p{margin:0 0 1.5rem;max-width:32rem;color:var(--muted)}
+footer{padding:1.5rem 0 2rem;color:var(--muted);font-size:.95rem}
+
+@media (max-width:48rem){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .item{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .blob,.wave,.float,.caret,.track{animation:none}
+  .strip{overflow-x:auto}
+  .js .item{opacity:1;transform:none;transition:none}
+  .btn,.ico{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="blob b1" aria-hidden="true"></div>
+  <div class="blob b2" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="hi">Hi, I’m <span class="wave" aria-hidden="true">👋</span></p>
+      <h1>Dina Ibrahim</h1>
+      <p class="role">Web Developer</p>
+      <p class="intro">I build web apps with JavaScript, Vue and PHP. Here are some of my projects.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn ghost" href="#contact">Contact me</a>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <span class="float f1">💻</span><span class="float f2">☕</span><span class="float f3">⚡</span><span class="float f4">✨</span>
+      <div class="codecard">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <pre id="code">const dina = {
+  role: "Web Developer",
+  stack: ["JavaScript", "Vue", "PHP"],
+  projects: 7,
+  fuel: "coffee ☕"
+};</pre>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="strip" aria-label="Technologies I use">
+  <div class="track">
+    <span>JavaScript</span><span>Vue.js</span><span>PHP</span><span>HTML5</span><span>CSS3</span><span>GitHub</span>
+    <span aria-hidden="true">JavaScript</span><span aria-hidden="true">Vue.js</span><span aria-hidden="true">PHP</span><span aria-hidden="true">HTML5</span><span aria-hidden="true">CSS3</span><span aria-hidden="true">GitHub</span>
+  </div>
+</div>
+
+<main>
+  <section class="projects" id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <ul class="list">
+        <li class="item">
+          <div><h3><span class="ico">☕</span>Caffeine Cove</h3><span class="tag">HTML · CSS · JavaScript</span></div>
+          <p>A coffee shop website with an about section, a coffee menu and a table booking form.</p>
+          <div class="links"><a class="code" href="https://dinaibrahim01.github.io/Coffee-shop/">Live demo</a><a class="code" href="https://github.com/dinaibrahim01/Coffee-shop">View code</a></div>
+        </li>
+        <li class="item">
+          <div><h3><span class="ico">💸</span>Vue Expense Tracker</h3><span class="tag">Vue</span></div>
+          <p>An expense tracker built with Vue that helps you log and review your spending.</p>
+          <div class="links"><a class="code" href="https://dinaibrahim01.github.io/Vue-Expense-Tracker/">Live demo</a><a class="code" href="https://github.com/dinaibrahim01/Vue-Expense-Tracker">View code</a></div>
+        </li>
+        <li class="item">
+          <div><h3><span class="ico">✅</span>To-Do Vue.js</h3><span class="tag">Vue · CSS</span></div>
+          <p>A to-do list app built with Vue.js for adding, completing and removing tasks.</p>
+          <div class="links"><a class="code" href="https://dinaibrahim01.github.io/To-Do-Vue-Js/">Live demo</a><a class="code" href="https://github.com/dinaibrahim01/To-Do-Vue-Js">View code</a></div>
+        </li>
+        <li class="item">
+          <div><h3><span class="ico">🚦</span>Traffic Department</h3><span class="tag">PHP</span></div>
+          <p>A traffic department web application built with PHP.</p>
+          <div class="links"><a class="code" href="https://github.com/dinaibrahim01/TrafficDepartment">View code</a></div>
+        </li>
+        <li class="item">
+          <div><h3><span class="ico">🍽️</span>Food Lover</h3><span class="tag">HTML</span></div>
+          <p>A website for food lovers, built with HTML.</p>
+          <div class="links"><a class="code" href="https://dinaibrahim01.github.io/FOODLOVER/">Live demo</a><a class="code" href="https://github.com/dinaibrahim01/FOODLOVER">View code</a></div>
+        </li>
+        <li class="item">
+          <div><h3><span class="ico">⏱️</span>Stopwatch Timer</h3><span class="tag">JavaScript</span></div>
+          <p>A stopwatch with start, stop, pause and reset buttons, plus a lap timer, built with JavaScript.</p>
+          <div class="links"><a class="code" href="https://dinaibrahim01.github.io/Timer/">Live demo</a><a class="code" href="https://github.com/dinaibrahim01/Timer">View code</a></div>
+        </li>
+        <li class="item">
+          <div><h3><span class="ico">🎬</span>YouTube Video Streamer</h3><span class="tag">JavaScript</span></div>
+          <p>A web page for watching YouTube videos, built with JavaScript.</p>
+          <div class="links"><a class="code" href="https://dinaibrahim01.github.io/Stream/">Live demo</a><a class="code" href="https://github.com/dinaibrahim01/Stream">View code</a></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Get in touch 💬</h2>
+      <p>Want to work together or have a question? Reach me on LinkedIn, or browse more of my code on GitHub.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://www.linkedin.com/in/dina-ibrahim-53b054418">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/dinaibrahim01">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Dina Ibrahim</div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* the code card types itself once */
+  var pre = document.getElementById("code");
+  if(pre && !reduce){
+    var full = pre.textContent, i = 0;
+    pre.innerHTML = '<span class="caret"></span>';
+    var timer = setInterval(function(){
+      i++;
+      pre.textContent = full.slice(0, i);
+      var c = document.createElement("span"); c.className = "caret"; pre.appendChild(c);
+      if(i >= full.length){ clearInterval(timer); }
+    }, 38);
+  }
+
+  /* projects fade in as you scroll */
+  var items = document.querySelectorAll(".item");
+  if(!reduce && "IntersectionObserver" in window){
+    document.documentElement.classList.add("js");
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, {threshold:.15});
+    items.forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
